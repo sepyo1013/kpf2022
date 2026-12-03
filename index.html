@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- 분석 결과 리포트 화면 틀: {"case01": {"title": "매체별 뉴스 이용 비율 (지난 1주일, %)", "groups": ["TV", "포털", "온라인 동영상", "메신저", "종이신문", "SNS", "라디오"], "values": [80.6, 71.0, 18.5, 10.8, 10.2, 6.4, 5.0], "n": 58936, "news_count": {"mean": 2.07, "sd": 1.15}}, "case02": {"title": "연령대별 매체 뉴스 이용 비율 (%)", "groups": ["20대", "30대", "40대", "50대", "60대", "70세 이상"], "n": 58936, "group_n": [5882, 8637, 9843, 13185, 12324, 9065], "values": {"TV": [47.7, 69.1, 79.7, 86.9, 90.3, 91.7], "포털": [89.8, 91.4, 90.1, 80.1, 60.6, 19.5], "온라인 동영상": [20.9, 23.5, 24.5, 21.0, 15.6, 5.6]}, "test_stat": {"TV": {"chi2": 6616.5, "df": 5, "p": "< .001"}, "포털": {"chi2": 17332.4, "df": 5, "p": "< .001"}, "온라인 동영상": {"chi2": 1530.9, "df": 5, "p": "< .001"}}, "effect_size": {"TV": 0.335, "포털": 0.542, "온라인 동영상": 0.161}}, "case07": {"title": "뉴스 이용 매체 수와 언론 신뢰의 상관", "groups": ["news_count – ev_trust", "news_count – press_index", "ev_trust – press_index", "age – news_count", "age – ev_trust", "age – press_index"], "values": [0.082, -0.023, 0.413, -0.231, -0.053, 0.046], "n": 58936, "test_stat": {"pearson_r": [0.088, -0.021, 0.391, -0.207, -0.059, 0.047], "p": ["< .001", "< .001", "< .001", "< .001", "< .001", "< .001"], "partial_r_age": [0.078, -0.012, 0.394, "해당 없음", "해당 없음", "해당 없음"]}, "effect_size": [0.082, -0.023, 0.413, -0.231, -0.053, 0.046], "means_by_news_count": {"ev_trust": [3.0, 3.05, 3.15, 3.17, 3.23, 3.33], "press_index": [3.22, 3.33, 3.31, 3.28, 3.28, 3.25], "n": [2295, 17386, 22257, 10967, 3914, 2117], "news_count": [0, 1, 2, 3, 4, 5]}}} 자리에 results.json 내용을 넣으면 사례별 차트·결과표·해석을 보여준다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2022 언론수용자 조사 분석 리포트</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+  body { margin: 0; display: flex; height: 100vh; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #222; }
+  nav { width: 220px; border-right: 1px solid #ddd; overflow-y: auto; background: #fafafa; }
+  nav a { display: block; padding: 10px 16px; color: #222; text-decoration: none; font-size: 14px; }
+  nav a.on { background: #e8eef9; font-weight: 600; }
+  nav a.off { color: #aaa; pointer-events: none; }
+  main { flex: 1; overflow-y: auto; padding: 24px 32px; }
+  #chart { width: 100%; height: 440px; }
+  table { border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f3f3f3; }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+  <div id="chart"></div>
+  <div id="table"></div>
+  <ul id="text"></ul>
+</main>
+<script id="data" type="application/json">{"case01": {"title": "매체별 뉴스 이용 비율 (지난 1주일, %)", "groups": ["TV", "포털", "온라인 동영상", "메신저", "종이신문", "SNS", "라디오"], "values": [80.6, 71.0, 18.5, 10.8, 10.2, 6.4, 5.0], "n": 58936, "news_count": {"mean": 2.07, "sd": 1.15}}, "case02": {"title": "연령대별 매체 뉴스 이용 비율 (%)", "groups": ["20대", "30대", "40대", "50대", "60대", "70세 이상"], "n": 58936, "group_n": [5882, 8637, 9843, 13185, 12324, 9065], "values": {"TV": [47.7, 69.1, 79.7, 86.9, 90.3, 91.7], "포털": [89.8, 91.4, 90.1, 80.1, 60.6, 19.5], "온라인 동영상": [20.9, 23.5, 24.5, 21.0, 15.6, 5.6]}, "test_stat": {"TV": {"chi2": 6616.5, "df": 5, "p": "< .001"}, "포털": {"chi2": 17332.4, "df": 5, "p": "< .001"}, "온라인 동영상": {"chi2": 1530.9, "df": 5, "p": "< .001"}}, "effect_size": {"TV": 0.335, "포털": 0.542, "온라인 동영상": 0.161}}, "case07": {"title": "뉴스 이용 매체 수와 언론 신뢰의 상관", "groups": ["news_count – ev_trust", "news_count – press_index", "ev_trust – press_index", "age – news_count", "age – ev_trust", "age – press_index"], "values": [0.082, -0.023, 0.413, -0.231, -0.053, 0.046], "n": 58936, "test_stat": {"pearson_r": [0.088, -0.021, 0.391, -0.207, -0.059, 0.047], "p": ["< .001", "< .001", "< .001", "< .001", "< .001", "< .001"], "partial_r_age": [0.078, -0.012, 0.394, "해당 없음", "해당 없음", "해당 없음"]}, "effect_size": [0.082, -0.023, 0.413, -0.231, -0.053, 0.046], "means_by_news_count": {"ev_trust": [3.0, 3.05, 3.15, 3.17, 3.23, 3.33], "press_index": [3.22, 3.33, 3.31, 3.28, 3.28, 3.25], "n": [2295, 17386, 22257, 10967, 3914, 2117], "news_count": [0, 1, 2, 3, 4, 5]}}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const chart = echarts.init(document.getElementById("chart"));
+const show = v => v === null ? "표본 부족" : typeof v === "object" ? JSON.stringify(v) : v;
+const nullLabel = v => v === null ? { value: 0, label: { show: true, position: "top", formatter: "표본 부족" } } : v;
+
+// 비율: 막대 (values가 객체면 계열별 묶음 막대)
+function bar(d) {
+  const series = Array.isArray(d.values) ? { [d.title]: d.values } : d.values;
+  return {
+    legend: { top: 50 }, xAxis: { type: "category", data: d.groups }, yAxis: { type: "value", name: d.unit || "" },
+    series: Object.entries(series).map(([name, vals]) => ({ name, type: "bar", data: vals.map(nullLabel), label: { show: true, position: "top" } }))
+  };
+}
+
+// 신뢰구간 막대(오차 막대): 평균·회귀 차트가 함께 쓴다
+const ciSeries = (d, horiz) => ({
+  type: "custom", encode: horiz ? { y: 0, x: [1, 2] } : { x: 0, y: [1, 2] },
+  data: d.groups.map((g, i) => [i, d.ci_low?.[i] ?? null, d.ci_high?.[i] ?? null]),
+  renderItem: (p, api) => {
+    if (isNaN(api.value(1))) return;
+    const pt = v => api.coord(horiz ? [api.value(v), api.value(0)] : [api.value(0), api.value(v)]);
+    const [a, b] = [pt(1), pt(2)], cap = (c) => horiz ? { x1: c[0], y1: c[1] - 6, x2: c[0], y2: c[1] + 6 } : { x1: c[0] - 6, y1: c[1], x2: c[0] + 6, y2: c[1] };
+    return { type: "group", children: [{ shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] } }, { shape: cap(a) }, { shape: cap(b) }]
+      .map(s => ({ type: "line", ...s, style: { stroke: "#555", lineWidth: 1.5 } })) };
+  }
+});
+const catLabel = d => ({ formatter: (v, i) => d.values[i] === null ? `${v}\n(표본 부족)` : v });
+
+// 평균: 점 ± 95% 신뢰구간 (scale이 5면 축을 1~5로 고정)
+function mean(d) {
+  return {
+    xAxis: { type: "category", data: d.groups, axisLabel: catLabel(d) },
+    yAxis: d.scale === 5 ? { type: "value", min: 1, max: 5, interval: 1 } : { type: "value", scale: false },
+    series: [{ type: "scatter", data: d.values, symbolSize: 12, label: { show: true, position: "right" } }, ciSeries(d, false)]
+  };
+}
+
+// 회귀: 계수 플롯 (가로, 0 기준선)
+function coef(d) {
+  return {
+    yAxis: { type: "category", data: d.groups, inverse: true, axisLabel: catLabel(d) }, xAxis: { type: "value" },
+    series: [{ type: "scatter", data: d.values, symbolSize: 12, label: { show: true, position: "top" },
+      markLine: { silent: true, symbol: "none", data: [{ xAxis: 0 }], lineStyle: { type: "dashed", color: "#999" } } }, ciSeries(d, true)]
+  };
+}
+
+function render(id) {
+  const d = DATA[id];
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.id === id));
+  const opt = ({ bar, mean, coef })[d.chart || "bar"](d);
+  chart.setOption({ ...opt, grid: { top: 100, left: 120, right: 40 }, tooltip: {},
+    title: { text: d.title, subtext: `출처: 한국언론진흥재단 2022 언론수용자 조사(개인용), n=${d.n === null ? "표본 부족" : d.n.toLocaleString()}` } }, true);
+
+  const t = d.table || { columns: ["집단", ...(Array.isArray(d.values) ? ["값"] : Object.keys(d.values))],
+    rows: d.groups.map((g, i) => [g, ...(Array.isArray(d.values) ? [d.values[i]] : Object.values(d.values).map(v => v[i]))]) };
+  const stats = ["test_stat", "effect_size"].filter(k => k in d).map(k => `<tr><td>${k === "test_stat" ? "검정통계량" : "효과크기"}</td><td colspan="${t.columns.length - 1}">${show(d[k])}</td></tr>`);
+  document.getElementById("table").innerHTML = `<table><tr>${t.columns.map(c => `<th>${c}</th>`).join("")}</tr>`
+    + t.rows.map(r => `<tr>${r.map(v => `<td>${show(v)}</td>`).join("")}</tr>`).join("") + stats.join("") + "</table>";
+  document.getElementById("text").innerHTML = (d.interpretation || []).map(s => `<li>${s}</li>`).join("");
+}
+
+document.getElementById("nav").innerHTML = Array.from({ length: 15 }, (_, i) => {
+  const id = `case${String(i + 1).padStart(2, "0")}`;
+  return `<a href="#${id}" data-id="${id}" class="${DATA[id] ? "" : "off"}">사례 ${String(i + 1).padStart(2, "0")}${DATA[id] ? "" : " (준비 중)"}</a>`;
+}).join("");
+window.onhashchange = () => render(location.hash.slice(1));
+render(DATA[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(DATA).sort()[0]);
+window.onresize = () => chart.resize();
+</script>
+</body>
+</html>
